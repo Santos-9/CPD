@@ -1,0 +1,92 @@
+python3 collect.py
+--- Compiling Source Files ---
+[✓] C++ compiled successfully.
+[✓] Java compiled successfully.
+
+--- Part 1: Performance evaluation of a single core ---
+
+Matrix Size: 1024x1024
+  C++ Standard: Time=2.384s | GFlops=0.90 | L1 Misses=2,029,637,199 | L2 Misses=974,692,370
+  C++ Line: Time=0.372s | GFlops=5.77 | L1 Misses=268,119,926 | L2 Misses=11,096,270
+  Java Standard: Time=1.873s | GFlops=1.15 | L1 Misses=2,113,496,564 | L2 Misses=793,742,872
+  Java Line: Time=0.349s | GFlops=6.15 | L1 Misses=16,806,742 | L2 Misses=448,190
+
+Matrix Size: 1536x1536
+  C++ Standard: Time=7.893s | GFlops=0.92 | L1 Misses=6,955,299,306 | L2 Misses=3,347,141,717
+  C++ Line: Time=1.254s | GFlops=5.78 | L1 Misses=879,150,912 | L2 Misses=49,026,286
+  Java Standard: Time=7.664s | GFlops=0.95 | L1 Misses=7,095,500,088 | L2 Misses=3,335,621,185
+  Java Line: Time=1.207s | GFlops=6.01 | L1 Misses=28,029,268 | L2 Misses=1,341,127
+
+Matrix Size: 2048x2048
+  C++ Standard: Time=31.112s | GFlops=0.55 | L1 Misses=17,400,528,642 | L2 Misses=9,209,604,661
+  C++ Line: Time=3.373s | GFlops=5.09 | L1 Misses=839,008,304 | L2 Misses=119,553,876
+  Java Standard: Time=31.861s | GFlops=0.54 | L1 Misses=17,768,236,166 | L2 Misses=9,312,475,843
+  Java Line: Time=3.865s | GFlops=4.44 | L1 Misses=1,229,449,585 | L2 Misses=107,847,169
+
+Matrix Size: 2560x2560
+  C++ Standard: Time=56.654s | GFlops=0.59 | L1 Misses=44,133,073,545 | L2 Misses=16,614,124,259
+  C++ Line: Time=7.562s | GFlops=4.44 | L1 Misses=2,057,547,301 | L2 Misses=618,078,331
+  Java Standard: Time=57.788s | GFlops=0.58 | L1 Misses=42,955,630,003 | L2 Misses=16,935,084,051
+  Java Line: Time=7.427s | GFlops=4.52 | L1 Misses=203,239,786 | L2 Misses=10,910,584
+
+Matrix Size: 3072x3072
+  C++ Standard: Time=176.242s | GFlops=0.33 | L1 Misses=80,114,208,761 | L2 Misses=38,200,645,433
+  C++ Line: Time=13.101s | GFlops=4.43 | L1 Misses=3,372,590,170 | L2 Misses=499,696,380
+  Java Standard: Time=176.770s | GFlops=0.33 | L1 Misses=78,839,814,454 | L2 Misses=38,179,526,731
+  Java Line: Time=13.875s | GFlops=4.18 | L1 Misses=1,319,536,392 | L2 Misses=173,728,301
+
+[C++] Block Multiplication (Sizes 4096-10240, step 2048)
+
+Matrix Size: 4096x4096
+  Block Size 128: Time=24.846s | GFlops=5.53 | L1 Misses=5,985,498,150 | L2 Misses=1,758,316,550
+  Block Size 256: Time=22.387s | GFlops=6.14 | L1 Misses=9,504,242,173 | L2 Misses=1,059,695,950
+  Block Size 512: Time=20.918s | GFlops=6.57 | L1 Misses=10,065,618,156 | L2 Misses=468,237,197
+
+Matrix Size: 6144x6144
+  Block Size 128: Time=74.305s | GFlops=6.24 | L1 Misses=12,045,559,779 | L2 Misses=149,159,161
+  Block Size 256: Time=74.045s | GFlops=6.26 | L1 Misses=28,362,723,248 | L2 Misses=3,069,209,928
+  Block Size 512: Time=69.381s | GFlops=6.69 | L1 Misses=34,029,767,145 | L2 Misses=1,540,617,402
+
+Matrix Size: 8192x8192
+  Block Size 128: Time=199.230s | GFlops=5.52 | L1 Misses=49,148,140,940 | L2 Misses=14,159,330,623
+  Block Size 256: Time=178.442s | GFlops=6.16 | L1 Misses=66,005,928,003 | L2 Misses=7,327,278,736
+  Block Size 512: Time=241.269s | GFlops=4.56 | L1 Misses=67,515,911,805 | L2 Misses=11,884,679,096
+
+Matrix Size: 10240x10240
+  Block Size 128: Time=338.948s | GFlops=6.34 | L1 Misses=52,193,933,340 | L2 Misses=649,376,834
+  Block Size 256: Time=341.891s | GFlops=6.28 | L1 Misses=126,894,145,145 | L2 Misses=13,863,695,738
+  Block Size 512: Time=321.777s | GFlops=6.67 | L1 Misses=156,695,787,741 | L2 Misses=6,758,271,218
+
+--- Part 2: Performance evaluation of a multi-core ---
+
+[C++] Parallel Directives on 8192x8192
+
+Threads: 4
+  parallel for: Time=101.573s | GFlops=10.82 | L1 Misses=65,949,755,840 | L2 Misses=2,923,042,214
+  for simd: Time=88.419s | GFlops=12.44 | L1 Misses=96,041,583,892 | L2 Misses=11,830,339,687
+  collapse(2): Time=101.792s | GFlops=10.80 | L1 Misses=61,973,509,214 | L2 Misses=2,375,506,356
+
+Threads: 8
+  parallel for: Time=71.737s | GFlops=15.33 | L1 Misses=61,520,758,220 | L2 Misses=5,766,824,936
+  for simd: Time=44.366s | GFlops=24.78 | L1 Misses=110,175,617,175 | L2 Misses=8,700,355,323
+  collapse(2): Time=73.544s | GFlops=14.95 | L1 Misses=58,848,010,083 | L2 Misses=3,612,173,519
+
+Threads: 12
+  parallel for: Time=62.174s | GFlops=17.68 | L1 Misses=75,273,101,258 | L2 Misses=3,669,217,523
+  for simd: Time=48.130s | GFlops=22.84 | L1 Misses=115,825,328,954 | L2 Misses=12,580,320,463
+  collapse(2): Time=58.043s | GFlops=18.94 | L1 Misses=67,496,865,256 | L2 Misses=2,971,838,751
+
+Threads: 16
+  parallel for: Time=56.147s | GFlops=19.58 | L1 Misses=85,659,912,105 | L2 Misses=3,961,866,367
+  for simd: Time=51.056s | GFlops=21.54 | L1 Misses=136,927,556,995 | L2 Misses=17,281,021,953
+  collapse(2): Time=60.448s | GFlops=18.19 | L1 Misses=79,385,538,184 | L2 Misses=4,209,553,250
+
+Threads: 20
+  parallel for: Time=56.391s | GFlops=19.50 | L1 Misses=95,405,750,195 | L2 Misses=3,767,635,580
+  for simd: Time=49.528s | GFlops=22.20 | L1 Misses=156,221,342,156 | L2 Misses=19,657,412,939
+  collapse(2): Time=56.534s | GFlops=19.45 | L1 Misses=93,049,694,827 | L2 Misses=3,731,919,517
+
+Threads: 24
+  parallel for: Time=54.346s | GFlops=20.23 | L1 Misses=72,406,468,564 | L2 Misses=3,191,100,737
+  for simd: Time=45.278s | GFlops=24.28 | L1 Misses=135,746,602,376 | L2 Misses=14,938,362,986
+  collapse(2): Time=53.875s | GFlops=20.41 | L1 Misses=75,063,781,460 | L2 Misses=2,784,724,803
